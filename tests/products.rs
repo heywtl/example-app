@@ -41,7 +41,7 @@ async fn duplicate_sku_fails_validation(app: Application) -> laravel::Result<()>
         price: "10.00".parse::<Decimal>()?,
     })
     .await?;
-
+    
     app.post("/products")
         .form([("sku", "SKU-UNICO"), ("name", "Produto Repetido"), ("price", "20.00")])
         .await
